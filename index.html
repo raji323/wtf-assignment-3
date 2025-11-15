@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: white;
+            color: black;
+            transition: 0.4s ease-in-out;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #4b9cd3;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #theme-name {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body id="mainBody">
+
+    <div class="container">
+        <h1>Theme Switcher Web Page</h1>
+        <p>This page demonstrates DOM manipulation using JavaScript.</p>
+
+        <button id="themeBtn">Change Theme</button>
+
+        <p id="theme-name">Light Mode</p>
+    </div>
+
+
+    <script>
+        let isDark = false; // Default theme = Light Mode
+
+        document.getElementById("themeBtn").addEventListener("click", function () {
+            let body = document.getElementById("mainBody");
+            let themeText = document.getElementById("theme-name");
+
+            if (isDark === false) {
+                // Apply Dark Theme
+                body.style.background = "black";
+                body.style.color = "white";
+                body.style.fontFamily = "Verdana, sans-serif";
+                themeText.innerHTML = "Dark Mode";
+
+                isDark = true;
+            } else {
+                // Apply Light Theme
+                body.style.background = "white";
+                body.style.color = "black";
+                body.style.fontFamily = "Arial, sans-serif";
+                themeText.innerHTML = "Light Mode";
+
+                isDark = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
